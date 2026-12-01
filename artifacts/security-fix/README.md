@@ -87,7 +87,7 @@ The test suite includes `test_runtime_verifier_has_no_signing_method`,
 
 ## Review video
 
-The 2:44 walkthrough is at [`docs/media/hold-security-review.mp4`](../../docs/media/hold-security-review.mp4),
+The 2:45 walkthrough is at [`https://youtu.be/jDopozHDNSA`](https://youtu.be/jDopozHDNSA) and [`docs/media/hold-security-review.mp4`](../../docs/media/hold-security-review.mp4),
 with a poster frame and English captions beside it. It narrates the finding, the
 before capture, the code change, the after capture, the test/CDK proof and the
 live-AWS limits. The build source is in [`video/`](video/): `slides.html`,

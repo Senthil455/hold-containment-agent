@@ -14,7 +14,7 @@ The incident is synthetic: a presumptive *Listeria monocytogenes* result on Line
 **The review that changed this build:** the Agent Toolkit Well-Architected Security skill read all 52 Security best practices and selected H-01 — the runtime could mint its own human release approval. The fix separates the human signer from the runtime verifier and gives the deployed runtime `kms:Verify` only.
 
 - [Builder Center write-up](docs/BUILDER_CENTER_SUBMISSION.md)
-- [Security-review video (2:44)](docs/media/hold-security-review.mp4)
+- [Security-review video (2:45, YouTube)](https://youtu.be/jDopozHDNSA)
 - [Full Well-Architected review report](aws-well-architected-review-report.md)
 - [Before/after evidence](artifacts/security-fix/README.md)
 

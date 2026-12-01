@@ -6,7 +6,8 @@
 - **Visual tour:** [senthil455.github.io/hold-containment-agent](https://senthil455.github.io/hold-containment-agent/)
 - **Review report:** [aws-well-architected-review-report.md](../aws-well-architected-review-report.md)
 - **Fix evidence:** [artifacts/security-fix/](../artifacts/security-fix/)
-- **Video (2:44):** [docs/media/hold-security-review.mp4](media/hold-security-review.mp4)
+- **Video (2:45, YouTube):** [youtu.be/jDopozHDNSA](https://youtu.be/jDopozHDNSA)
+- **Local MP4:** [docs/media/hold-security-review.mp4](media/hold-security-review.mp4)
 - **Run locally:** `python demo/server.py` → `http://127.0.0.1:8787` (no AWS account)
 
 ---
