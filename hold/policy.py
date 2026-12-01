@@ -151,9 +151,10 @@ RULES: tuple[Rule, ...] = (
         ),
         layers=("HUMAN", "CAPABILITY", "LEDGER"),
         mechanism=(
-            "HMAC-SHA256 over {action, requester, payload digest, approver, nonce, expiry}. "
-            "Single use, TTL-bound, approver != requester, and bound to the requesting "
-            "principal so a stolen token cannot be replayed by the agent."
+            "Signature over {action, requester, payload digest, approver, nonce, expiry, "
+            "scheme}. Single use, TTL-bound, approver != requester, and bound to the "
+            "requesting principal so a stolen token cannot be replayed by the agent. The "
+            "human signer is separate from the runtime verifier."
         ),
         tests=("S11",),
         plane="human",

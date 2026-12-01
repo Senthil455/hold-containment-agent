@@ -30,6 +30,14 @@ node_modules/
 playwright-report/
 test-results/
 *.tsbuildinfo
+.taste-skill/inspect-final/
+
+# Review video build intermediates (final media lives in docs/media)
+artifacts/security-fix/video/*.wav
+artifacts/security-fix/video/*.png
+artifacts/security-fix/video/*.jpg
+artifacts/security-fix/video/*.ttf
+artifacts/security-fix/video/*.ffconcat
 
 # OS / editor
 .DS_Store

@@ -1,5 +1,10 @@
 # HOLD — the recall that can only grow
 
+> **Historical note:** this is the write-up for the earlier “Agents, your rules”
+> hackathon. The current submission for “Let the Agent Review you” is
+> [`BUILDER_CENTER_SUBMISSION.md`](BUILDER_CENTER_SUBMISSION.md). The HMAC
+> description below is superseded by the verify-only signing fix in that post.
+
 **AWS Builder Center — “Agents, your rules: Bedrock Managed Agents build”**
 
 **Repo:** https://github.com/Senthil455/hold-containment-agent  

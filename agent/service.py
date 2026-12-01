@@ -25,7 +25,7 @@ import threading
 import uuid
 from typing import Any, Mapping, Sequence
 
-from hold.cosign import CosignAuthority
+from hold.cosign import CosignVerifier, Ed25519Verifier, KmsCosignVerifier
 from hold.domain import AGENT, SYSTEM, Channel, Decision, Trust
 from hold.engine import BedrockConverseAgent, Session, Turn
 from hold.guardrail import InputGuard
@@ -41,40 +41,28 @@ from .prompt import prompt_for
 DEFAULT_MODEL = "us.anthropic.claude-sonnet-4-20250514-v1:0"
 
 
-def _load_cosign_key() -> bytes:
-    """Load the human-plane signing key from the deployment environment.
+def _load_cosign_verifier() -> CosignVerifier:
+    """Load a verify-only co-signature verifier for the runtime.
 
-    There is deliberately no built-in default. A public fallback key would let
-    anyone holding the repository mint a co-signature, which defeats the entire
-    two-person rule. The runtime refuses to start without a configured key.
+    There is deliberately no fallback that can sign. The runtime accepts
+    either a public key (local Ed25519 demo) or a KMS key ID (production,
+    ``kms:Verify`` only). A missing configuration fails closed.
     """
-    value = os.environ.get("HOLD_COSIGN_KEY")
-    if value:
-        return value.encode("utf-8")
+    public_key = os.environ.get("HOLD_COSIGN_PUBLIC_KEY")
+    if public_key:
+        return Ed25519Verifier.from_public_key_b64(public_key)
 
-    secret_arn = os.environ.get("HOLD_COSIGN_KEY_SECRET_ARN")
-    if secret_arn:
-        try:
-            import boto3  # type: ignore
-        except ModuleNotFoundError as exc:  # pragma: no cover - deployment dependency
-            raise RuntimeError(
-                "HOLD_COSIGN_KEY_SECRET_ARN is set but boto3 is not installed."
-            ) from exc
-        client = boto3.client(
-            "secretsmanager",
-            region_name=os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION"),
+    key_id = os.environ.get("HOLD_COSIGN_KMS_KEY_ID")
+    if key_id:
+        return KmsCosignVerifier(
+            key_id,
+            region=os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION"),
         )
-        payload = client.get_secret_value(SecretId=secret_arn)
-        secret = payload.get("SecretString") or ""
-        if not secret:
-            raise RuntimeError(
-                f"Secrets Manager secret {secret_arn!r} is empty; refusing to start."
-            )
-        return secret.encode("utf-8")
 
     raise RuntimeError(
-        "No human-plane co-signature key is configured. Set HOLD_COSIGN_KEY or "
-        "HOLD_COSIGN_KEY_SECRET_ARN before starting the containment runtime."
+        "No verify-only co-signature key is configured. Set "
+        "HOLD_COSIGN_PUBLIC_KEY (local Ed25519) or HOLD_COSIGN_KMS_KEY_ID "
+        "(production KMS) before starting the containment runtime."
     )
 
 
@@ -88,14 +76,14 @@ class HoldService:
         region: str | None = None,
         guardrail_id: str | None = None,
         guardrail_version: str | None = None,
-        cosign_key: bytes | None = None,
+        cosign_verifier: CosignVerifier | None = None,
         notify_rate_per_minute: int | None = None,
     ) -> None:
         self.lock = threading.RLock()
         self.run_id = uuid.uuid4().hex[:8]
         self.world = build_world()
         self.guard = InputGuard()
-        self.cosign = CosignAuthority(cosign_key or _load_cosign_key())
+        self.cosign = cosign_verifier or _load_cosign_verifier()
         self.ledger = Ledger()
         self.kernel = AuthorityKernel(
             self.world,

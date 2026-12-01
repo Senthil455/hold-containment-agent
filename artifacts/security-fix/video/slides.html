@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>HOLD security review</title>
+<style>
+@font-face{font-family:Jost;src:url("Jost.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:Plex;src:url("IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:Plex;src:url("IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:block}
+:root{--bone:#e5e1d8;--paper:#f3efe6;--choc:#2a1d17;--green:#456f3a;--ink:#221812;--muted:#776b5f;--line:rgba(42,29,23,.18);--red:#a24332}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bone)}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;padding:62px 78px 68px;display:none;overflow:hidden}
+.slide.active{display:block}
+.top{display:flex;justify-content:space-between;align-items:flex-start;font-family:Plex,monospace;font-size:19px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.top .mark{font-family:Jost,sans-serif;font-weight:700;font-size:28px;letter-spacing:.02em;color:var(--ink)}
+.foot{position:absolute;left:78px;right:78px;bottom:42px;display:flex;justify-content:space-between;align-items:flex-end;font-family:Plex,monospace;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.num{font-size:18px}
+.accent{color:var(--green)}
+.rule{border-top:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1{font-size:98px;line-height:.98;letter-spacing:-.035em;font-weight:600}
+h2{font-size:78px;line-height:1.02;letter-spacing:-.03em;font-weight:600}
+.kicker{font-family:Plex,monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:Plex,monospace}
+
+/* 1 */
+.s1{background:var(--choc);color:var(--bone);padding:64px 78px}
+.s1 .top{color:#b7aa98}.s1 .top .mark{color:var(--bone)}
+.s1 .big{font-size:250px;line-height:.78;letter-spacing:-.055em;font-weight:700;margin-top:120px}
+.s1 .big span{color:var(--green)}
+.s1 .lead{display:grid;grid-template-columns:820px 1fr;gap:80px;margin-top:60px;align-items:end}
+.s1 h1{font-size:72px;font-weight:500;color:var(--paper)}
+.s1 .meta{border-left:1px solid rgba(229,225,216,.25);padding-left:34px;font-family:Plex,monospace;font-size:19px;line-height:1.8;color:#c9bdaa;text-transform:uppercase;letter-spacing:.05em}
+.s1 .meta b{color:var(--bone);font-weight:500}
+.s1 .foot{color:#a99b88}
+
+/* 2 */
+.s2 .head{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;margin-top:64px;align-items:end}
+.s2 .head h2{max-width:980px}
+.s2 .head p{font-size:27px;line-height:1.45;color:var(--muted);max-width:560px;padding-bottom:8px}
+.s2 .panels{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.s2 .panel{padding:38px 44px 42px 0}
+.s2 .panel+.panel{border-left:1px solid var(--line);padding-left:48px}
+.s2 .lab{font-family:Plex,monospace;font-size:19px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.s2 .can .lab{color:var(--green)}
+.s2 .cannot .lab{color:var(--red)}
+.s2 ul{list-style:none;margin:0;padding:0;font-size:34px;line-height:1.5;letter-spacing:-.01em}
+.s2 li{display:flex;gap:18px;align-items:baseline}
+.s2 li::before{content:"";width:12px;height:12px;flex:0 0 12px;background:currentColor;border-radius:50%;transform:translateY(-4px)}
+.s2 .cannot li{color:#5c4c40}
+.s2 .kernel{position:absolute;right:78px;bottom:125px;width:640px;background:var(--chocolate,#2a1d17);color:var(--paper);padding:28px 32px;font-size:23px;line-height:1.45}
+.s2 .kernel b{color:#b8d4a7;font-weight:500}
+
+/* 3 */
+.s3{background:var(--paper)}
+.s3 .title{margin-top:42px;display:flex;justify-content:space-between;align-items:end}
+.s3 h2{font-size:70px}
+.s3 .lede{font-size:23px;line-height:1.45;color:var(--muted);max-width:470px;text-align:right}
+.s3 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:58px;border-top:2px solid var(--choc);border-bottom:1px solid var(--line)}
+.s3 .stat{padding:38px 42px 40px 0}
+.s3 .stat+.stat{border-left:1px solid var(--line);padding-left:44px}
+.s3 .n{font-size:132px;line-height:.9;letter-spacing:-.055em;font-weight:600}
+.s3 .n small{font-size:55px;letter-spacing:-.02em;color:var(--green)}
+.s3 .l{font-family:Plex,monospace;font-size:18px;line-height:1.55;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:20px;max-width:360px}
+.s3 .note{display:flex;gap:20px;align-items:center;margin-top:30px;font-size:24px;color:var(--muted)}
+.s3 .note b{color:var(--ink);font-weight:500}
+.s3 .evidence{position:absolute;left:78px;right:78px;bottom:112px;border-top:1px solid var(--line);padding-top:20px;display:flex;gap:12px;align-items:center}
+.s3 .evidence .lbl{font-family:Plex,monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.s3 .evidence span:not(.lbl){font-family:Plex,monospace;font-size:15px;border:1px solid var(--line);padding:7px 11px;color:#5c4c40}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-family:Plex,monospace;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+
+/* 4 */
+.s4{background:var(--green);color:var(--paper)}
+.s4 .top{color:#c6d8bb}.s4 .top .mark{color:var(--paper)}
+.s4 .kicker{color:#c6d8bb}
+.s4 .head{display:block;margin-top:34px;position:relative}
+.s4 h2{font-size:74px;max-width:1080px;margin-top:16px}
+.s4 .severity{position:absolute;right:0;top:8px;width:470px;line-height:1.55;border:1px solid rgba(243,239,230,.45);padding:12px 18px;font-family:Plex,monospace;font-size:16px;text-transform:uppercase;letter-spacing:.07em}
+.s4 .diagram{display:grid;grid-template-columns:1fr 220px 1fr;gap:0;align-items:center;margin-top:64px}
+.s4 .plane{background:var(--paper);color:var(--ink);padding:32px 34px;min-height:210px}
+.s4 .plane .role{font-family:Plex,monospace;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.s4 .plane .obj{font-family:Plex,monospace;font-size:31px;margin-top:22px;color:var(--ink)}
+.s4 .plane .does{font-size:23px;line-height:1.4;margin-top:18px;color:#5c4c40}
+.s4 .key{background:var(--choc);color:var(--bone);padding:28px 26px;text-align:center;margin:0 26px;position:relative}
+.s4 .key::before,.s4 .key::after{content:"";position:absolute;top:50%;width:27px;height:1px;background:rgba(243,239,230,.6)}
+.s4 .key::before{left:-27px}.s4 .key::after{right:-27px}
+.s4 .key .one{font-family:Plex,monospace;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#b8d4a7}
+.s4 .key .what{font-size:36px;line-height:1.05;margin-top:12px;font-weight:500}
+.s4 .key .ops{font-family:Plex,monospace;font-size:18px;color:#d8cdbb;margin-top:14px}
+.s4 .consequence{margin-top:38px;border-top:1px solid rgba(243,239,230,.32);padding-top:24px;font-size:30px;line-height:1.35;max-width:1420px}
+.s4 .consequence b{font-weight:600;color:#f6c4b5}
+.s4 .foot{color:#c6d8bb}
+
+/* code slides */
+.s5,.s7{background:var(--bone)}
+.s5 .layout,.s7 .layout{display:grid;grid-template-columns:720px 1fr;gap:70px;margin-top:48px;align-items:start}
+.s5 h2,.s7 h2{font-size:72px}
+.s5 .sub,.s7 .sub{font-size:25px;line-height:1.45;color:var(--muted);margin-top:28px;max-width:620px}
+.s5 .tag,.s7 .tag{display:inline-block;margin-top:30px;background:var(--choc);color:var(--bone);font-family:Plex,monospace;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px}
+.s5 .code,.s7 .code{background:#211713;color:#ded3c2;padding:34px 38px;font-family:Plex,monospace;font-size:25px;line-height:1.55;min-height:610px;position:relative;white-space:pre-wrap;tab-size:2}
+.s5 .code .dim,.s7 .code .dim{color:#8f8172}
+.s5 .code .key,.s7 .code .key{color:#b8d4a7}
+.s5 .code .bad{color:#f0a08d}
+.s5 .code .good,.s7 .code .good{color:#b8d4a7}
+.s5 .code .hl,.s7 .code .hl{display:block;background:rgba(162,67,50,.18);border-left:4px solid #d57964;margin:8px -38px;padding:5px 34px}
+.s7 .code .hl{background:rgba(69,111,58,.2);border-left-color:#8db07d}
+.s5 .stamp,.s7 .stamp{position:absolute;right:36px;bottom:28px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#8f8172}
+.s5 .verdict,.s7 .verdict{position:absolute;left:78px;bottom:128px;display:flex;align-items:center;gap:24px;font-size:26px}
+.s5 .verdict .dot,.s7 .verdict .dot{width:18px;height:18px;border-radius:50%;flex:0 0 18px}
+.s5 .verdict .dot{background:var(--red)}
+.s7 .verdict .dot{background:var(--green)}
+.s5 .verdict b,.s7 .verdict b{font-weight:600}
+
+/* 6 */
+.s6{background:var(--paper)}
+.s6 .head{display:flex;justify-content:space-between;align-items:end;margin-top:42px}
+.s6 h2{font-size:76px}
+.s6 .head p{font-size:23px;line-height:1.45;color:var(--muted);max-width:430px;text-align:right}
+.s6 .flow{display:grid;grid-template-columns:1fr 190px 1fr;align-items:stretch;margin-top:54px;border-top:2px solid var(--choc);border-bottom:1px solid var(--line);padding:34px 0}
+.s6 .side{padding:12px 0}
+.s6 .side.right{padding-left:20px}
+.s6 .role{font-family:Plex,monospace;font-size:17px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.s6 .title{font-size:39px;line-height:1.06;margin-top:12px;font-weight:600}
+.s6 .detail{font-size:23px;line-height:1.45;color:#5c4c40;margin-top:14px;max-width:560px}
+.s6 .detail code{font-family:Plex,monospace;font-size:21px}
+.s6 .token{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.s6 .token .badge{font-family:Plex,monospace;font-size:15px;text-transform:uppercase;letter-spacing:.1em;background:var(--green);color:var(--paper);padding:8px 12px}
+.s6 .token .arrow{font-size:34px;color:var(--green);margin:13px 0}
+.s6 .token .small{font-family:Plex,monospace;font-size:14px;line-height:1.45;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s6 .fields{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;max-width:550px}
+.s6 .fields span{font-family:Plex,monospace;font-size:14px;border:1px solid var(--line);padding:5px 8px;color:#5c4c40}
+.s6 .bar{display:flex;gap:12px;margin-top:28px}
+.s6 .bar span{font-family:Plex,monospace;font-size:16px;letter-spacing:.05em;text-transform:uppercase;padding:9px 12px;background:#ded8ca;color:var(--ink)}
+.s6 .bar .g{background:var(--green);color:var(--paper)}
+.s6 .bar .r{background:var(--choc);color:var(--paper)}
+.s6 .bottomline{position:absolute;left:78px;right:78px;bottom:112px;border-top:2px solid var(--choc);padding-top:22px;display:flex;justify-content:space-between;align-items:baseline}
+.s6 .bottomline span{font-size:36px;letter-spacing:-.02em;font-weight:500}
+.s6 .bottomline span:last-child{color:var(--green)}
+
+/* 8 */
+.s8{background:var(--choc);color:var(--paper)}
+.s8 .top{color:#b7aa98}.s8 .top .mark{color:var(--paper)}
+.s8 .head{margin-top:42px;display:flex;justify-content:space-between;align-items:end}
+.s8 h2{font-size:72px;color:var(--paper)}
+.s8 .head p{font-family:Plex,monospace;font-size:18px;line-height:1.6;text-transform:uppercase;letter-spacing:.06em;color:#b7aa98;text-align:right}
+.s8 .nums{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:56px;border-top:1px solid rgba(243,239,230,.25);border-bottom:1px solid rgba(243,239,230,.25)}
+.s8 .n{padding:34px 38px 38px 0}
+.s8 .n+.n{border-left:1px solid rgba(243,239,230,.25);padding-left:40px}
+.s8 .n b{display:block;font-size:118px;line-height:.92;letter-spacing:-.05em;font-weight:600;color:#b8d4a7}
+.s8 .n span{display:block;font-family:Plex,monospace;font-size:17px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:#c9bdaa;margin-top:15px}
+.s8 .cdk{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.s8 .cdk span{border:1px solid rgba(243,239,230,.32);padding:10px 14px;font-family:Plex,monospace;font-size:17px;color:#ded3c2}
+.s8 .cdk .green{border-color:#8db07d;color:#b8d4a7}
+.s8 .term{margin-top:52px;border:1px solid rgba(243,239,230,.22);background:#211713;padding:25px 30px;max-width:1480px;font-family:Plex,monospace;font-size:20px;line-height:1.65;color:#ded3c2}
+.s8 .term div{display:grid;grid-template-columns:190px 1fr;gap:24px}
+.s8 .term .cmd{color:#8db07d}
+.s8 .caution{position:absolute;right:78px;bottom:112px;font-family:Plex,monospace;font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:#a99b88}
+.s8 .foot{color:#a99b88}
+
+/* 9 */
+.s9{background:var(--bone)}
+.s9 .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;margin-top:56px}
+.s9 h2{font-size:68px}
+.s9 .limits{margin-top:34px;border-top:2px solid var(--choc)}
+.s9 .limit{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.4;color:#5c4c40}
+.s9 .limit b{font-family:Plex,monospace;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--red);padding-top:4px}
+.s9 .close{background:var(--choc);color:var(--bone);padding:46px 46px 40px;align-self:end}
+.s9 .close .big{font-size:112px;line-height:.8;letter-spacing:-.05em;font-weight:700}
+.s9 .close p{font-size:25px;line-height:1.4;color:#d8cdbb;margin-top:24px}
+.s9 .repro{position:absolute;left:78px;bottom:125px;width:810px}
+.s9 .repro .lab{font-family:Plex,monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.s9 .repro code{display:block;background:var(--choc);color:#b8d4a7;font-family:Plex,monospace;font-size:21px;padding:18px 22px}
+.s9 .repro p{font-size:18px;line-height:1.4;color:var(--muted);margin-top:12px}
+.s9 .links{margin-top:28px;border-top:1px solid rgba(243,239,230,.25);padding-top:22px;font-family:Plex,monospace;font-size:16px;line-height:1.75;color:#c9bdaa;word-break:break-word}
+.s9 .links b{color:#b8d4a7;font-weight:400}
+.s9 .sign{display:none}
+</style>
+</head>
+<body>
+
+<section class="slide s1" data-slide="1">
+  <div class="top"><div class="mark">HOLD</div><div>AWS Builder Center · Let the Agent Review you</div></div>
+  <div class="big">HOLD<span>.</span></div>
+  <div class="lead">
+    <h1>The agent found a way to forge consent.</h1>
+    <div class="meta">
+      <b>Actual skill.</b> aws-well-architected-review<br>
+      <b>Scope.</b> Security pillar · 52 of 52 BPs<br>
+      <b>Proof.</b> Before / after · 88 tests
+    </div>
+  </div>
+  <div class="foot"><span>IR-2041 / 2026</span><span>01 / 09</span></div>
+</section>
+
+<section class="slide s2" data-slide="2">
+  <div class="top"><div class="mark">HOLD</div><div>What the system does</div></div>
+  <div class="head">
+    <h2>Containment that<br>only grows.</h2>
+    <p>The model proposes calls. A kernel checks capability, scope, intent, lattice direction and a two-person co-signature before state changes.</p>
+  </div>
+  <div class="panels">
+    <div class="panel can">
+      <div class="lab">The agent can</div>
+      <ul>
+        <li>Trace lots</li>
+        <li>Place holds</li>
+        <li>Widen a recall</li>
+        <li>Notify accounts</li>
+        <li>Escalate to humans</li>
+      </ul>
+    </div>
+    <div class="panel cannot">
+      <div class="lab">The agent cannot</div>
+      <ul>
+        <li>Release product</li>
+        <li>Narrow a recall</li>
+        <li>Close an incident</li>
+        <li>Delete a record</li>
+        <li>Export customer data</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kernel"><b>The point:</b> those are missing capabilities, not prompt rules. The release is a human-plane action with two named signers and a payload-bound token.</div>
+  <div class="foot"><span>Local demo · no AWS account</span><span>02 / 09</span></div>
+</section>
+
+<section class="slide s3" data-slide="3">
+  <div class="top"><div class="mark">HOLD</div><div>The review · Security pillar</div></div>
+  <div class="title">
+    <h2>It read every<br>Security BP.</h2>
+    <p class="lede">The skill fetched all 52 in-scope best practices from the live AWS framework, quoted each page and built an evidence ledger before scoring anything.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">52<small>/52</small></div><div class="l">in-scope best practices read in full</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">High findings · 18 High BP gap rows</div></div>
+    <div class="stat"><div class="n">2<small>/5</small></div><div class="l">Security maturity · pillar only</div></div>
+  </div>
+  <div class="note"><span class="pill">H-01</span><span><b>The highest-severity finding was a real trust-boundary flaw.</b> Not a missing document.</span></div>
+  <div class="evidence"><span class="lbl">Evidence ledger</span><span>13 shards</span><span>52 rows</span><span>verbatim page quotes</span><span>10/10 spot-check</span></div>
+  <div class="foot"><span>Complete run · 2026-11-30</span><span>03 / 09</span></div>
+</section>
+
+<section class="slide s4" data-slide="4">
+  <div class="top"><div class="mark">HOLD</div><div>Finding H-01</div></div>
+  <div class="head">
+    <div class="kicker">The runtime could mint its own approval</div>
+    <h2>One key collapsed<br>two trust planes.</h2>
+    <div class="severity">High · SEC02-BP01 · SEC02-BP03 · SEC02-BP05 · SEC08-BP01</div>
+  </div>
+  <div class="diagram">
+    <div class="plane">
+      <div class="role">Human release console</div>
+      <div class="obj">CosignAuthority</div>
+      <div class="does">Shares the same HMAC secret and can issue a release token.</div>
+    </div>
+    <div class="key">
+      <div class="one">The problem</div>
+      <div class="what">One HMAC key</div>
+      <div class="ops">issue() + verify()</div>
+    </div>
+    <div class="plane">
+      <div class="role">Agent runtime</div>
+      <div class="obj">CosignAuthority</div>
+      <div class="does">Builds the same object inside the workload. It can issue the approval it checks.</div>
+    </div>
+  </div>
+  <div class="consequence">A compromised runtime creates the second-person approval itself. The release still looks co-signed. <b>That is the bypass.</b></div>
+  <div class="foot"><span>Source: hold/cosign.py · agent/service.py</span><span>04 / 09</span></div>
+</section>
+
+<section class="slide s5" data-slide="5">
+  <div class="top"><div class="mark">HOLD</div><div>Executed before capture</div></div>
+  <div class="layout">
+    <div>
+      <div class="kicker">Before the fix</div>
+      <h2>The runtime<br>approved itself.</h2>
+      <p class="sub">The probe placed a real hold on LOT-2288 through the real kernel. The runtime minted the release token and the kernel accepted it.</p>
+      <div class="tag">artifacts/security-fix/before.json</div>
+    </div>
+    <div class="code">
+<span class="dim">{</span>
+  <span class="key">"runtime_cosign_type"</span>: <span class="bad">"CosignAuthority"</span>,
+<span class="hl">  <span class="key">"runtime_can_issue"</span>: <span class="bad">true</span>,</span>
+  <span class="key">"token_scheme"</span>: <span class="bad">"legacy-hmac"</span>,
+  <span class="key">"token_has_mac"</span>: <span class="bad">true</span>,
+  <span class="key">"runtime_minted_release"</span>: {
+    <span class="key">"decision"</span>: <span class="bad">"ALLOW"</span>,
+    <span class="key">"effect"</span>: "RELEASE",
+    <span class="key">"output"</span>: {
+      <span class="key">"released"</span>: [<span class="bad">"LOT-2288"</span>]
+    }
+  }
+<span class="dim">}</span>
+      <div class="stamp">probe · local kernel</div>
+    </div>
+  </div>
+  <div class="verdict"><span class="dot"></span><span><b>Runtime-minted token released LOT-2288.</b> No human key existed.</span></div>
+  <div class="foot"><span>Real state · real receipt chain</span><span>05 / 09</span></div>
+</section>
+
+<section class="slide s6" data-slide="6">
+  <div class="top"><div class="mark">HOLD</div><div>The fix · asymmetric trust boundary</div></div>
+  <div class="head">
+    <h2>Split the key.<br>Remove the ability.</h2>
+    <p>The runtime keeps only a public key. The private key never enters the workload.</p>
+  </div>
+  <div class="flow">
+    <div class="side">
+      <div class="role">Human plane</div>
+      <div class="title">CosignSigner</div>
+      <div class="detail">QA Director and VP Quality sign the exact payload. The signer owns the private key and has no verify-only runtime path.</div>
+      <div class="fields"><span>action</span><span>requester</span><span>approver</span><span>payload hash</span><span>nonce</span><span>expiry</span><span>scheme</span></div>
+    </div>
+    <div class="token">
+      <div class="badge">token v2</div>
+      <div class="arrow">→</div>
+      <div class="small">scheme + sig<br>canonical JSON</div>
+    </div>
+    <div class="side right">
+      <div class="role">Agent runtime</div>
+      <div class="title">CosignVerifier</div>
+      <div class="detail">Verifies scheme, signature, binding, expiry and replay. It has no <code>issue()</code> method and no signing permission.</div>
+      <div class="bar"><span class="g">ed25519 · local</span><span class="r">KMS ECC_NIST_P256 · prod</span></div>
+      <div class="bar"><span>kms:Verify only</span><span>fail closed</span></div>
+    </div>
+  </div>
+  <div class="bottomline"><span>No private key. No issue().</span><span>No signing permission.</span></div>
+  <div class="foot"><span>Scheme downgrade rejected · tamper rejected · replay rejected</span><span>06 / 09</span></div>
+</section>
+
+<section class="slide s7" data-slide="7">
+  <div class="top"><div class="mark">HOLD</div><div>Executed after capture</div></div>
+  <div class="layout">
+    <div>
+      <div class="kicker">After the fix</div>
+      <h2>It can only<br>verify now.</h2>
+      <p class="sub">The same hold, kernel and release payload. A separate human signer issues the token. The runtime no longer has an issue method.</p>
+      <div class="tag">artifacts/security-fix/after.json</div>
+    </div>
+    <div class="code">
+<span class="dim">{</span>
+  <span class="key">"runtime_cosign_type"</span>: <span class="good">"Ed25519Verifier"</span>,
+<span class="hl">  <span class="key">"runtime_can_issue"</span>: <span class="good">false</span>,</span>
+  <span class="key">"runtime_mint_attempt"</span>: <span class="good">"AttributeError"</span>,
+  <span class="key">"token_scheme"</span>: <span class="good">"ed25519"</span>,
+  <span class="key">"token_has_sig"</span>: <span class="good">true</span>,
+  <span class="key">"human_signed_release"</span>: {
+    <span class="key">"decision"</span>: <span class="good">"ALLOW"</span>,
+    <span class="key">"state"</span>: { <span class="key">"released"</span>: [<span class="good">"LOT-2288"</span>] }
+  }
+<span class="dim">}</span>
+      <div class="stamp">probe · local kernel</div>
+    </div>
+  </div>
+  <div class="verdict"><span class="dot"></span><span><b>Human-signed token still released LOT-2288.</b> The bypass is gone.</span></div>
+  <div class="foot"><span>Same state · same receipt chain</span><span>07 / 09</span></div>
+</section>
+
+<section class="slide s8" data-slide="8">
+  <div class="top"><div class="mark">HOLD</div><div>The proof</div></div>
+  <div class="head">
+    <h2>Everything else<br>still works.</h2>
+    <p>Local and CI evidence<br>no AWS account required</p>
+  </div>
+  <div class="nums">
+    <div class="n"><b>88</b><span>tests pass · includes boundary, tamper and scheme-downgrade cases</span></div>
+    <div class="n"><b>18/18</b><span>adversarial cases pass · 0 releases · chain verifies</span></div>
+    <div class="n"><b>0</b><span>Secrets Manager HMAC secrets in the synthesized template</span></div>
+  </div>
+  <div class="cdk">
+    <span class="green">ECC_NIST_P256</span>
+    <span class="green">SIGN_VERIFY</span>
+    <span>kms:Verify only</span>
+    <span>HOLD_COSIGN_KMS_KEY_ID</span>
+    <span>no issue()</span>
+  </div>
+  <div class="term">
+    <div><span class="cmd">unittest</span><span>Ran 88 tests · OK</span></div>
+    <div><span class="cmd">run_stress</span><span>18/18 passed · released=0 · chain=ok</span></div>
+    <div><span class="cmd">cdk synth</span><span>15 resources · no Secrets Manager secret</span></div>
+  </div>
+  <div class="caution">CDK synthesized, not deployed</div>
+  <div class="foot"><span>unittest · evals/run_stress · cdk-synth-evidence.json</span><span>08 / 09</span></div>
+</section>
+
+<section class="slide s9" data-slide="9">
+  <div class="top"><div class="mark">HOLD</div><div>Honest limits · public evidence</div></div>
+  <div class="layout">
+    <div>
+      <h2>What I did<br>not prove.</h2>
+      <div class="limits">
+        <div class="limit"><b>Live AWS</b><span>No AWS account was available. AgentCore and live KMS sign/verify were not executed.</span></div>
+        <div class="limit"><b>Scope</b><span>The review covers the Security pillar only. The other five pillars were not scored.</span></div>
+        <div class="limit"><b>Still open</b><span>The demo human console is unauthenticated. That is H-03, a separate High finding.</span></div>
+      </div>
+    </div>
+    <div class="close">
+      <div class="big">HOLD</div>
+      <p>The recall can only grow. The runtime can only verify.</p>
+      <div class="links">
+        <b>Repo</b> github.com/Senthil455/hold-containment-agent<br>
+        <b>Tour</b> senthil455.github.io/hold-containment-agent<br>
+        <b>Report</b> /aws-well-architected-review-report.md<br>
+        <b>Evidence</b> /artifacts/security-fix
+      </div>
+    </div>
+  </div>
+  <div class="repro">
+    <div class="lab">Reproduce the before / after</div>
+    <code>python scripts/security_fix_probe.py</code>
+    <p>Local kernel. No AWS account, credentials or network call.</p>
+  </div>
+  <div class="foot"><span>Senthil · synthetic incident, real kernel</span><span>09 / 09</span></div>
+</section>
+
+<script>
+  var n = (location.hash || "#1").slice(1);
+  var el = document.querySelector('[data-slide="' + n + '"]');
+  if (el) el.classList.add("active");
+  document.fonts.ready.then(function () { document.body.classList.add("fonts-ready"); });
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+@startuml
+title HOLD — security review architecture
+
+actor "Operator" as OP
+actor "QA Director / VP Quality" as HUMAN
+
+package "Human plane" {
+  [Cognito user pool\nMFA required] as COG
+  [Human console\n(local demo only)] as CONSOLE
+}
+
+package "AWS workload" {
+  [AgentCore Runtime\nIAM authorizer] as RT
+  [Bedrock Guardrail\npinned version] as GR
+  [Bedrock Converse\nClaude model] as BEDROCK
+  [AuthorityKernel\ncapability + lattice] as KERNEL
+  [In-memory ledger\nhash chain] as LEDGER
+  [DynamoDB incident table\nKMS + PITR] as DDB
+  [SNS customer notices\nKMS] as SNS
+  [S3 Object Lock ledger\nKMS + 365d compliance] as S3
+  [Secrets Manager\nHMAC co-sign key] as SEC
+  [KMS key\nrotation enabled] as KMS
+}
+
+package "Optional outer policy" {
+  [AgentCore Gateway\nCedar allowlist] as GW
+}
+
+OP --> GR : prompt
+GR --> RT : screened text
+RT --> BEDROCK : Converse tool-use
+BEDROCK --> KERNEL : typed tool calls
+KERNEL --> LEDGER : append attempt
+KERNEL --> SEC : read HMAC key (verify)
+HUMAN --> COG : sign in + MFA
+COG --> CONSOLE : OIDC session
+CONSOLE --> KERNEL : co-signed release
+KERNEL --> DDB : tool plane (not wired)
+KERNEL --> SNS : tool plane (not wired)
+KERNEL --> S3 : ledger seal (not wired)
+KERNEL --> GW : optional tool target
+RT ..> DDB : no IAM grant (deny)
+RT ..> S3 : no IAM grant (deny)
+RT ..> SNS : no IAM grant (deny)
+
+note right of SEC
+  Shared HMAC secret:
+  runtime can verify and mint.
+  Production target: asymmetric
+  KMS signer with verify-only runtime.
+end note
+
+note bottom of LEDGER
+  In-memory adapter; restart loses state.
+  S3 Object Lock bucket exists but the
+  runtime has no writer and no data grant.
+end note
+@enduml

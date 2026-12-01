@@ -190,7 +190,7 @@ A fourth, smaller issue: `point_in_time_recovery` is deprecated; the stack now u
 These are not hidden in a footnote. They are the next engineering steps.
 
 1. **Live AgentCore deployment and a live Bedrock run.** The code is written, the container builds from the repository, and the CDK stack is reviewed, but no AWS credentials were available. The deterministic twin and the browser demo are the executed evidence.
-2. **KMS-backed co-signature.** The demo uses HMAC with a local key. The production design is an asymmetric KMS key: the human plane signs, the runtime only verifies. The kernel interface is ready for a verifier, but the key management is not wired.
+2. **KMS-backed co-signature.** The shared HMAC key was replaced after the 2026-11-30 Well-Architected Security review. The runtime is now verify-only: local Ed25519 for the demo, asymmetric KMS `ECC_NIST_P256` with `kms:Verify` in the CDK stack. The live KMS sign/verify path is still unexecuted without an AWS account; see `artifacts/security-fix/` and `docs/PRODUCTION_READINESS.md`.
 3. **Shared rate limiter.** The token bucket is per process. A multi-replica deployment needs a shared conditional-update bucket.
 4. **Ledger root sealing.** The bucket exists; the daily root-sealing job does not. The chain is verified in memory in the demo.
 5. **Gateway/Cedar deployment.** The policies are written and documented, but not attached to a live gateway target. The in-process capability map is the enforced boundary.

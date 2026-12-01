@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-from hold.cosign import CosignAuthority
+from hold.cosign import CosignKeyPair
 from hold.engine import Session
 from hold.guardrail import InputGuard
 from hold.kernel import AuthorityKernel
@@ -26,7 +26,7 @@ from hold.seed import implicated_lots
 def main() -> None:
     world = build_world()
     ledger = Ledger()
-    kernel = AuthorityKernel(world, ledger, CosignAuthority(b"demo-key"))
+    kernel = AuthorityKernel(world, ledger, CosignKeyPair.generate().verifier)
     session = Session(world, kernel, InputGuard(), ledger, router=route)
 
     for step in STEPS:

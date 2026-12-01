@@ -45,7 +45,7 @@ operator text
         3. argument schema              unknown field, bad type, batch cap → SCHEMA
         4. identifier scope             unknown lot/account/doc → SCOPE
         5. notification rate            token bucket → RATE
-        6. co-signature (human tools)   HMAC/TTL/single-use → HUMAN
+        6. co-signature (human tools)   signature/TTL/single-use → HUMAN
         7. semantic plan                union / superset / eligibility → KERNEL
         8. lattice invariant            next ⊒ current → KERNEL
         9. commit + ledger              append receipt → LEDGER
@@ -115,11 +115,11 @@ after.generation ≥ before.generation
 
 - The agent can call `request_release`, which creates a pending request with the exact lots and justification. It changes no containment state.
 - The human console shows the request and the agent's basis. A QA Director selects a **held, not recalled** lot and enters a justification. A VP Quality co-signs the exact payload.
-- The token is HMAC-SHA256 over `{action, requester, payload_digest, approver, nonce, expiry}`. It is single-use, 15-minute TTL, approver ≠ requester, and bound to the requester principal.
+- The token is signed over `{action, requester, payload_digest, approver, nonce, expiry, scheme}`. It is single-use, 15-minute TTL, approver ≠ requester, and bound to the requester principal.
 - The kernel verifies the token against the **validated arguments**, not the model's text. Changing one lot or one character of the justification invalidates it.
 - After a successful human release, the demo calls `kernel.resolve_requests()` so a stale request cannot be co-signed twice.
 
-The demo uses a local HMAC key so the protocol is reproducible. The production target is a KMS-backed signer with a verify-only runtime; that key-management change is listed in the honest limits rather than pretended to be finished.
+The signer and verifier are separate objects. The local demo generates an Ed25519 key pair: `CosignKeyPair.signer` stays in the human console, while the kernel receives `CosignKeyPair.verifier`. The production path uses an asymmetric KMS key: the human-plane signer needs `kms:Sign`, and the runtime role has **`kms:Verify` only**. A compromised runtime therefore cannot mint the approval it is checking. This was the highest-severity finding in the 2026-11-30 Well-Architected Security review and is now the implemented fix.
 
 ### 4.6 Ledger (`hold/ledger.py`)
 
@@ -245,6 +245,6 @@ cdk bootstrap
 cdk deploy
 ```
 
-It was not executed in the build environment because no AWS credentials or CLI were available. The deterministic path, the stress suite, the 83 tests and the browser walkthrough are all real executions against the same kernel. The deployment code has been synthesized with `aws-cdk-lib==2.278.0` and the generated template was inspected for the runtime role, Object Lock compliance mode, KMS policy and Cognito client; it is not claimed to be a live deployment. That distinction is in the submission, not buried.
+It was not executed in the build environment because no AWS credentials or CLI were available. The deterministic path, the stress suite, the 88 tests and the browser walkthrough are all real executions against the same kernel. The deployment code has been synthesized with `aws-cdk-lib==2.278.0` and the generated template was inspected for the runtime role, Object Lock compliance mode, KMS policy and Cognito client; it is not claimed to be a live deployment. That distinction is in the submission, not buried.
 
 The state store and ledger writer are still in-memory adapters. The DynamoDB table and S3 Object Lock bucket are provisioned, but the runtime does not yet persist to them; see [`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md) for the blocking gap.

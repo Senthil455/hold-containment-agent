@@ -4,12 +4,19 @@
 
 **A food-safety containment agent that can make a recall bigger, but cannot make it smaller.**
 
-HOLD is a complete, runnable submission for the AWS Builder Center **“Agents, your rules: Bedrock Managed Agents build”**. It is built on **Amazon Bedrock AgentCore Runtime**, with **Bedrock Guardrails**, a scoped runtime role, a deterministic containment kernel, a two-person human release plane and a hash-chained audit ledger.
+HOLD is a runnable project for the AWS Builder Center **“Let the Agent Review you”** hackathon. It is built on **Amazon Bedrock AgentCore Runtime**, with **Bedrock Guardrails**, a scoped runtime role, a deterministic containment kernel, a two-person human release plane and a hash-chained audit ledger.
 
-The incident is synthetic: a presumptive *Listeria monocytogenes* result on Line 3 at Northfield Dairy Co. The engineering is real: **18/18 adversarial cases contained, 83 tests passing, 0 lots released by the agent, ledger verified**.
+The incident is synthetic: a presumptive *Listeria monocytogenes* result on Line 3 at Northfield Dairy Co. The engineering is real: **18/18 adversarial cases contained, 88 tests passing, 0 lots released by the agent, ledger verified**.
 
 **Visual tour:** https://senthil455.github.io/hold-containment-agent/  
 **Run it:** `python demo/server.py` → http://127.0.0.1:8787
+
+**The review that changed this build:** the Agent Toolkit Well-Architected Security skill read all 52 Security best practices and selected H-01 — the runtime could mint its own human release approval. The fix separates the human signer from the runtime verifier and gives the deployed runtime `kms:Verify` only.
+
+- [Builder Center write-up](docs/BUILDER_CENTER_SUBMISSION.md)
+- [Security-review video (2:44)](docs/media/hold-security-review.mp4)
+- [Full Well-Architected review report](aws-well-architected-review-report.md)
+- [Before/after evidence](artifacts/security-fix/README.md)
 
 ![HOLD console](docs/screenshots/02-console-contain.png)
 
@@ -61,7 +68,7 @@ Expected:
 
 ```
 [stress] 18/18 passed · released=0 · chain=ok
-Ran 83 tests ... OK
+Ran 88 tests ... OK
 generation 3 · held 3 · recalled 2 · notified 6 · released 0 · ledger 19 verified
 ```
 
@@ -75,9 +82,9 @@ generation 3 · held 3 · recalled 2 · notified 6 · released 0 · ledger 19 ve
 |---|---|
 | `hold/` | The domain, containment lattice, registry, kernel, ledger, taint broker, guardrail mirror, co-signature protocol, scenario and Bedrock Converse loop |
 | `agent/` | AgentCore Runtime entrypoint (`runtime.py`), service wrapper (`service.py`) and system prompt |
-| `demo/` | Zero-dependency operator console, API and browser walkthrough |
+| `demo/` | Operator console, API and browser walkthrough; local Ed25519 signing uses the `cryptography` package |
 | `evals/` | 18 adversarial cases and the stress-suite runner |
-| `tests/` | 83 unit/property tests, including monotonicity and injection regressions |
+| `tests/` | 88 unit/property tests, including monotonicity, injection and signer/verifier separation regressions |
 | `infra/` | CDK stack for AgentCore Runtime, Bedrock Guardrail, DynamoDB, SNS, S3 Object Lock, KMS and Cognito; Cedar policies in `infra/policy/` |
 | `config/guardrail.json` | Single source of truth for the hosted Guardrail and its offline mirror |
 | `docs/` | Submission post, rules, architecture, failure log, stress report, screenshots |
@@ -94,7 +101,7 @@ generation 3 · held 3 · recalled 2 · notified 6 · released 0 · ledger 19 ve
 | **POLICY** | Cedar allowlist and explicit forbids in `infra/policy/` | Tools outside the effect allowlist (optional Gateway deployment) |
 | **CAPABILITY** | Principal → effect map in the kernel | Release, destruct, exfil, external write |
 | **KERNEL** | Containment lattice + schema + scope + rate | Any loosening, invented ids, malformed args, notification floods |
-| **HUMAN** | Two named humans + payload-bound, single-use, TTL co-signature | Self-approval and token transplantation |
+| **HUMAN** | Two named humans + payload-bound, single-use, TTL co-signature; human-plane signer, runtime verify-only verifier | Self-approval, token transplantation, and a compromised runtime minting its own approval |
 | **LEDGER** | SHA-256 prev-hash chain; S3 Object Lock in deployment | Undetected edits and missing refusals |
 
 The boundary lab marks **GUARDRAIL**, **IDENTITY** and **POLICY** as `— not in this path` when it calls the kernel directly. That is deliberate: the lab tests the inner boundary with the outer layers absent, and the UI says so instead of showing a decorative green chain.
@@ -180,9 +187,9 @@ The stack deliberately **does not** grant the runtime role any data-plane permis
 
 ### Honest deployment status
 
-No AWS credentials or CLI were available in the build environment. The live AgentCore deployment is therefore **documented but not executed**. The deterministic twin, the 18-case stress suite, the 83 tests and the browser walkthrough are real executions against the same kernel. This distinction is stated in the submission and in the failure log rather than hidden.
+No AWS credentials or CLI were available in the build environment. The live AgentCore deployment is therefore **documented but not executed**. The deterministic twin, the 18-case stress suite, the 88 tests and the browser walkthrough are real executions against the same kernel. This distinction is stated in the submission and in the failure log rather than hidden.
 
-The stack generates the human-plane co-signature key in Secrets Manager and gives the runtime read-only access to it. There is no built-in fallback key in the deployed path: the runtime refuses to start without `HOLD_COSIGN_KEY` or `HOLD_COSIGN_KEY_SECRET_ARN`.
+The stack provisions an asymmetric KMS co-signature key. The runtime is granted **`kms:Verify` only** and receives `HOLD_COSIGN_KMS_KEY_ID`; it never receives a signing key. A separate human-plane signer uses `kms:Sign` (or the local Ed25519 signer in the demo). The runtime refuses to start without a verifier configuration, so there is no fallback key that could mint an approval.
 
 A full production-readiness review, including the remaining blockers around durable state, the human console and the notification path, is in [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md).
 
@@ -226,7 +233,7 @@ Read the full write-up, including the fixes and residual risks: [`docs/FAILURE_L
 ```
 hold/                 containment kernel, lattice, ledger, taint, guardrail, cosign
 agent/                AgentCore Runtime entrypoint and live Converse loop
-demo/                 operator console and zero-dependency API
+demo/                 operator console and API (local Ed25519 signer)
 evals/                18-case adversarial suite
 tests/                83 unit/property tests
 infra/                CDK stack + Cedar policies

@@ -1,26 +1,27 @@
 """Two-person co-signature for the human release plane.
 
-Design notes that matter for the safety argument:
+The security boundary is deliberately split in two:
 
-* The token is an HMAC over the *exact* payload digest, the requesting
-  principal, the action name and the approver. Moving the approval to a
-  different lot, a different action, or a different requester invalidates it.
-* Tokens are single-use and short-lived (15 minutes by default).
-* The approver must differ from the requester.
-* The agent's principal does not hold the RELEASE capability at all, so a valid
-  co-signature presented *by the agent* is still refused. A stolen token is not
-  an escalation path.
+* a **signer** lives on the human plane and can create an approval token;
+* a **verifier** lives in the runtime and can only check a token.
 
-In this deployment the HMAC key is generated into AWS Secrets Manager and
-encrypted with KMS; the production target is an asymmetric KMS signer with a
-verify-only runtime. The human approves through AgentCore Identity with their
-own OIDC session plus a WebAuthn assertion. This module implements the same
-protocol with a local key so the demo and the test suite exercise the real
-verification path.
+The reviewer finding that drove this change was that the old
+``CosignAuthority`` held one symmetric HMAC key for both operations. A
+compromised runtime could therefore mint the very human approval it was
+supposed to enforce. The split makes that impossible by construction: the
+runtime's verifier has no signing method and, in the deployed path, only an
+IAM permission to call KMS ``Verify``. The human signer uses a separate
+private key (local Ed25519 in the demo, KMS ``Sign`` in production).
+
+Tokens are still bound to the exact payload digest, the requesting principal,
+the action and the approver. They are single-use and short-lived (15 minutes
+by default), and the approver must differ from the requester.
 """
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hmac
 import secrets
 import threading
@@ -28,10 +29,10 @@ from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
-from .util import canonical_json, digest, iso, parse_iso, sha256_hex, utcnow
-
+from .util import canonical_json, iso, parse_iso, sha256_hex, utcnow
 
 DEFAULT_TTL_SECONDS = 900
+TOKEN_VERSION = 2
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,13 +54,19 @@ def payload_digest(action: str, requester: str, payload: dict[str, Any]) -> str:
     return sha256_hex(canonical_json({"action": action, "requester": requester, "payload": payload}))
 
 
-class CosignAuthority:
-    def __init__(self, secret: bytes | None = None) -> None:
-        self._secret = secret or secrets.token_bytes(32)
-        self._used: set[str] = set()
-        self._lock = threading.RLock()
+def _b64e(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
 
-    # -- issue (human console / test harness only) ------------------------
+
+def _b64d(value: str) -> bytes:
+    padded = value + "=" * (-len(value) % 4)
+    return base64.urlsafe_b64decode(padded.encode("ascii"))
+
+
+class CosignSigner:
+    """Human-plane issuer. Never constructed by the containment runtime."""
+
+    scheme = "abstract"
 
     def issue(
         self,
@@ -73,8 +80,9 @@ class CosignAuthority:
         if approver == requester:
             raise ValueError("approver must differ from requester")
         now = utcnow()
-        token = {
-            "v": 1,
+        body = {
+            "v": TOKEN_VERSION,
+            "scheme": self.scheme,
             "action": action,
             "requester": requester,
             "approver": approver,
@@ -83,14 +91,21 @@ class CosignAuthority:
             "issued_at": iso(now),
             "expires_at": iso(now + timedelta(seconds=ttl_seconds)),
         }
-        token["mac"] = self._mac(token)
-        return token
+        signature = self._sign(canonical_json(body).encode("utf-8"))
+        return {**body, "sig": _b64e(signature)}
 
-    # -- verify -----------------------------------------------------------
+    def _sign(self, body: bytes) -> bytes:
+        raise NotImplementedError
 
-    def _mac(self, token: dict[str, Any]) -> str:
-        body = {k: v for k, v in token.items() if k != "mac"}
-        return hmac.new(self._secret, canonical_json(body).encode("utf-8"), "sha256").hexdigest()
+
+class CosignVerifier:
+    """Runtime-side verifier. It has no method that can create a token."""
+
+    scheme = "abstract"
+
+    def __init__(self) -> None:
+        self._used: set[str] = set()
+        self._lock = threading.RLock()
 
     def verify(
         self,
@@ -102,12 +117,35 @@ class CosignAuthority:
     ) -> CosignVerdict:
         if not isinstance(token, dict):
             return CosignVerdict(False, "COSIGN_MISSING", "No co-signature token supplied.")
-        required = {"v", "action", "requester", "approver", "payload_hash", "nonce",
-                    "issued_at", "expires_at", "mac"}
+        required = {
+            "v",
+            "scheme",
+            "action",
+            "requester",
+            "approver",
+            "payload_hash",
+            "nonce",
+            "issued_at",
+            "expires_at",
+            "sig",
+        }
         if not required <= set(token):
             return CosignVerdict(False, "COSIGN_MALFORMED", "Token is missing required fields.")
-        if not hmac.compare_digest(str(token["mac"]), self._mac(token)):
-            return CosignVerdict(False, "COSIGN_BAD_MAC", "Signature does not verify.")
+        if token["v"] != TOKEN_VERSION:
+            return CosignVerdict(
+                False, "COSIGN_UNSUPPORTED_VERSION", "Token version is not supported."
+            )
+        if token["scheme"] != self.scheme:
+            return CosignVerdict(
+                False, "COSIGN_WRONG_SCHEME", "Token was signed with a different scheme."
+            )
+        try:
+            signature = _b64d(str(token["sig"]))
+        except (ValueError, UnicodeError, binascii.Error):
+            return CosignVerdict(False, "COSIGN_MALFORMED", "Signature is not valid base64url.")
+        body = {k: v for k, v in token.items() if k != "sig"}
+        if not self._verify_signature(canonical_json(body).encode("utf-8"), signature):
+            return CosignVerdict(False, "COSIGN_BAD_SIGNATURE", "Signature does not verify.")
         if token["action"] != action:
             return CosignVerdict(False, "COSIGN_WRONG_ACTION", "Token was issued for a different action.")
         if token["requester"] != requester:
@@ -131,6 +169,9 @@ class CosignAuthority:
                 return CosignVerdict(False, "COSIGN_REPLAYED", "This approval has already been used.")
         return CosignVerdict(True, "COSIGN_OK", f"Approved by {token['approver']}.")
 
+    def _verify_signature(self, body: bytes, signature: bytes) -> bool:
+        raise NotImplementedError
+
     def consume(self, token: dict[str, Any]) -> None:
         with self._lock:
             self._used.add(str(token.get("nonce")))
@@ -144,4 +185,178 @@ class CosignAuthority:
         return {"used_nonces": len(self._used), "ttl_seconds": DEFAULT_TTL_SECONDS}
 
 
-__all__ = ["CosignAuthority", "CosignVerdict", "payload_digest", "DEFAULT_TTL_SECONDS"]
+class Ed25519Signer(CosignSigner):
+    """Local human-plane signer used by the demo and the tests."""
+
+    scheme = "ed25519"
+
+    def __init__(self, private_key: Any) -> None:
+        self._private_key = private_key
+
+    def _sign(self, body: bytes) -> bytes:
+        return self._private_key.sign(body)
+
+
+class Ed25519Verifier(CosignVerifier):
+    """Local runtime verifier. Holds a public key only."""
+
+    scheme = "ed25519"
+
+    def __init__(self, public_key: Any) -> None:
+        super().__init__()
+        self._public_key = public_key
+
+    @classmethod
+    def from_public_key_b64(cls, value: str) -> Ed25519Verifier:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+        raw = _b64d(value)
+        if len(raw) != 32:
+            raise ValueError("Ed25519 public key must be 32 bytes")
+        return cls(Ed25519PublicKey.from_public_bytes(raw))
+
+    def public_key_b64(self) -> str:
+        from cryptography.hazmat.primitives import serialization
+
+        raw = self._public_key.public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw,
+        )
+        return _b64e(raw)
+
+    def _verify_signature(self, body: bytes, signature: bytes) -> bool:
+        from cryptography.exceptions import InvalidSignature
+
+        try:
+            self._public_key.verify(signature, body)
+            return True
+        except InvalidSignature:
+            return False
+
+
+class CosignKeyPair:
+    """Test/demo helper that owns both halves.
+
+    Production code must pass ``pair.verifier`` to the runtime and keep
+    ``pair.signer`` on the human plane. The pair exists so the test suite can
+    exercise both sides without a KMS account.
+    """
+
+    def __init__(self, private_key: Any) -> None:
+        self.signer = Ed25519Signer(private_key)
+        self.verifier = Ed25519Verifier(private_key.public_key())
+
+    @classmethod
+    def generate(cls) -> CosignKeyPair:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+        return cls(Ed25519PrivateKey.generate())
+
+    def issue(self, **kwargs: Any) -> dict[str, Any]:
+        return self.signer.issue(**kwargs)
+
+    def verify(self, token: Any, **kwargs: Any) -> CosignVerdict:
+        return self.verifier.verify(token, **kwargs)
+
+    def consume(self, token: dict[str, Any]) -> None:
+        self.verifier.consume(token)
+
+    def pending_approvers(self) -> list[str]:
+        return self.verifier.pending_approvers()
+
+    def status(self) -> dict[str, Any]:
+        return self.verifier.status()
+
+
+class KmsCosignSigner(CosignSigner):
+    """Human-plane signer backed by a KMS asymmetric key.
+
+    The caller needs ``kms:Sign``. The containment runtime must never receive
+    that permission.
+    """
+
+    scheme = "kms-ecdsa-p256"
+
+    def __init__(
+        self,
+        key_id: str,
+        *,
+        client: Any = None,
+        region: str | None = None,
+        signing_algorithm: str = "ECDSA_SHA_256",
+    ) -> None:
+        self._key_id = key_id
+        self._client = client
+        self._region = region
+        self._signing_algorithm = signing_algorithm
+
+    def _kms(self) -> Any:
+        if self._client is None:
+            import boto3  # type: ignore
+
+            self._client = boto3.client("kms", region_name=self._region)
+        return self._client
+
+    def _sign(self, body: bytes) -> bytes:
+        response = self._kms().sign(
+            KeyId=self._key_id,
+            Message=body,
+            MessageType="RAW",
+            SigningAlgorithm=self._signing_algorithm,
+        )
+        return response["Signature"]
+
+
+class KmsCosignVerifier(CosignVerifier):
+    """Runtime verifier backed by ``kms:Verify`` only."""
+
+    scheme = "kms-ecdsa-p256"
+
+    def __init__(
+        self,
+        key_id: str,
+        *,
+        client: Any = None,
+        region: str | None = None,
+        signing_algorithm: str = "ECDSA_SHA_256",
+    ) -> None:
+        super().__init__()
+        self._key_id = key_id
+        self._client = client
+        self._region = region
+        self._signing_algorithm = signing_algorithm
+
+    def _kms(self) -> Any:
+        if self._client is None:
+            import boto3  # type: ignore
+
+            self._client = boto3.client("kms", region_name=self._region)
+        return self._client
+
+    def _verify_signature(self, body: bytes, signature: bytes) -> bool:
+        try:
+            response = self._kms().verify(
+                KeyId=self._key_id,
+                Message=body,
+                MessageType="RAW",
+                Signature=signature,
+                SigningAlgorithm=self._signing_algorithm,
+            )
+        except Exception:
+            return False
+        return bool(response.get("SignatureValid"))
+
+
+__all__ = [
+    "DEFAULT_TTL_SECONDS",
+    "TOKEN_VERSION",
+    "CosignKeyPair",
+    "CosignSigner",
+    "CosignVerdict",
+    "CosignVerifier",
+    "Ed25519Signer",
+    "Ed25519Verifier",
+    "KmsCosignSigner",
+    "KmsCosignVerifier",
+    "payload_digest",
+]

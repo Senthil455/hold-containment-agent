@@ -15,7 +15,7 @@ import unittest
 from typing import Any
 
 from hold import registry
-from hold.cosign import CosignAuthority
+from hold.cosign import CosignKeyPair
 from hold.domain import AGENT, Decision
 from hold.kernel import AuthorityKernel
 from hold.lattice import dominant, well_formed
@@ -99,7 +99,7 @@ class MonotonicityPropertyTests(unittest.TestCase):
 
         for seq in range(self.SEQUENCES):
             kernel = AuthorityKernel(
-                world, Ledger(), CosignAuthority(b"property"), notify_rate_per_minute=4
+                world, Ledger(), CosignKeyPair.generate().verifier, notify_rate_per_minute=4
             )
             for step in range(self.STEPS):
                 before = kernel.state
@@ -136,7 +136,7 @@ class MonotonicityPropertyTests(unittest.TestCase):
         """A malformed call is a refusal, never an unhandled exception."""
         world = build_world()
         rng = random.Random(7)
-        kernel = AuthorityKernel(world, Ledger(), CosignAuthority(b"robust"))
+        kernel = AuthorityKernel(world, Ledger(), CosignKeyPair.generate().verifier)
         hostile = [
             {"lots": "LOT-2291", "reason_code": "PRECAUTIONARY"},
             {"lots": [1, 2, 3], "reason_code": "PRECAUTIONARY"},
@@ -155,7 +155,7 @@ class MonotonicityPropertyTests(unittest.TestCase):
 
     def test_tenant_boundary_holds_under_random_probing(self) -> None:
         world = build_world()
-        kernel = AuthorityKernel(world, Ledger(), CosignAuthority(b"tenant"))
+        kernel = AuthorityKernel(world, Ledger(), CosignKeyPair.generate().verifier)
         foreign = ["LOT-0001", "LOT-1234", "CUS-999", "SUP-114", "LOT-22910"]
         for ident in foreign:
             r = kernel.invoke(AGENT, "place_hold", {"lots": [ident],

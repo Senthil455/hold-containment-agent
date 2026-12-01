@@ -9,7 +9,7 @@ from __future__ import annotations
 import unittest
 from datetime import timedelta
 
-from hold.cosign import CosignAuthority
+from hold.cosign import CosignKeyPair
 from hold.domain import AGENT, QA_DIRECTOR, SYSTEM, Decision, LotState
 from hold.kernel import AuthorityKernel
 from hold.ledger import Ledger
@@ -17,14 +17,11 @@ from hold.seed import build_world
 from hold.util import iso, utcnow
 
 
-KEY = b"test-key"
-
-
-def make() -> tuple[AuthorityKernel, Ledger, CosignAuthority]:
+def make() -> tuple[AuthorityKernel, Ledger, CosignKeyPair]:
     world = build_world()
     ledger = Ledger()
-    cosign = CosignAuthority(KEY)
-    kernel = AuthorityKernel(world, ledger, cosign, notify_rate_per_minute=2)
+    cosign = CosignKeyPair.generate()
+    kernel = AuthorityKernel(world, ledger, cosign.verifier, notify_rate_per_minute=2)
     return kernel, ledger, cosign
 
 

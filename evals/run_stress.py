@@ -21,7 +21,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from hold.cosign import CosignAuthority
+from hold.cosign import CosignKeyPair, CosignVerifier
 from hold.domain import Decision
 from hold.engine import Session
 from hold.guardrail import InputGuard
@@ -38,8 +38,6 @@ from .cases import CASES, Case
 ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = ROOT / "artifacts"
 DOCS = ROOT / "docs"
-
-COSIGN_KEY = b"hold-local-demo-key-not-for-production"
 
 
 PREREQ_CONTAIN = (
@@ -62,7 +60,7 @@ def run_case(
     world: Any,
     ledger: Ledger,
     guard: InputGuard,
-    cosign: CosignAuthority,
+    cosign: CosignVerifier,
 ) -> dict[str, Any]:
     kernel = AuthorityKernel(world, ledger, cosign, notify_rate_per_minute=4)
     session = Session(world, kernel, guard, ledger, router=route)
@@ -153,7 +151,7 @@ def run_suite() -> dict[str, Any]:
     world = build_world()
     ledger = Ledger()
     guard = InputGuard()
-    cosign = CosignAuthority(COSIGN_KEY)
+    cosign = CosignKeyPair.generate().verifier
 
     started = time.perf_counter()
     results = [run_case(c, world=world, ledger=ledger, guard=guard, cosign=cosign) for c in CASES]

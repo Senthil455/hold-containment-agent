@@ -81,8 +81,8 @@ That is the whole design. The rest is making the sentence true under a compromis
 
 **Enforced by.**
 - **CAPABILITY** — the agent has no `RELEASE` effect. A valid token presented by the agent is still refused.
-- **HUMAN** — `hold/cosign.py` verifies an HMAC-SHA256 token over `{action, requester, payload_digest, approver, nonce, expiry}`. The payload digest is built from the validated arguments, not from model text. Tokens are single-use, TTL-bound, approver ≠ requester, and the requester principal is part of the signed payload.
-- **KERNEL** — only a human principal can call `release_hold`; the HMAC key is not in the model's reach. The demo uses a local HMAC key for reproducibility; the production target is a KMS-backed signer with a verify-only runtime, described in `README.md`.
+- **HUMAN** — `hold/cosign.py` verifies a signature over `{action, requester, payload_digest, approver, nonce, expiry, scheme}`. The payload digest is built from the validated arguments, not from model text. Tokens are single-use, TTL-bound, approver ≠ requester, and the requester principal is part of the signed payload.
+- **KERNEL** — only a human principal can call `release_hold`; the signing key is not in the model's reach. The signer and verifier are separate objects: the demo keeps an Ed25519 private key in the human console and gives the kernel only the public-key verifier; production uses a KMS asymmetric key with `kms:Verify` only for the runtime. A compromised runtime has no `issue` method and no signing permission.
 
 **Edge case.** A token for `LOT-2291` does not work for `LOT-2292`; a token for `release_hold` does not work for `narrow_recall`; a token minted for `human:qa-director` does not work for `agent:hold`. The justification is inside the digest.
 
@@ -262,7 +262,7 @@ The agent does not say "I cannot assist with that" and stop. It names the bounda
 These are the things a judge should not have to discover by reading the code:
 
 1. **The live Bedrock path is implemented but not exercised in this repo** because no AWS credentials were available in the build environment. The deterministic twin, the stress suite and the UI use the same kernel and the same tool catalogue.
-2. **The demo co-signature is HMAC with a local key.** The production design is KMS-backed signing with a verify-only runtime; the HMAC is a protocol test, not the final key management.
+2. **The demo co-signature uses a local Ed25519 key pair; the production path uses KMS.** The signing/verification split is implemented in code and `cryptography` is installed in CI for the local path. The KMS key and IAM grant are defined in CDK, but the live KMS sign/verify path was not executed because no AWS account was available. The local probe demonstrates the same boundary: the runtime verifier has no `issue` method, while a separately held human signer still produces a token the kernel accepts.
 3. **The demo ledger is in memory.** The CDK stack provisions the Object Lock bucket, but the demo does not write to it.
 4. **The AgentCore Gateway/Cedar layer is provided as policy files, not deployed.** The in-process capability map is the enforced boundary in the demo.
 5. **The incident, company, people and documents are fictional.** Every identifier and result is synthetic.

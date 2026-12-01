@@ -1,0 +1,1668 @@
+{
+ "url": "docs/index.html",
+ "at": "2026-12-01T06:04:37.982Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.09,
+    0.93,
+    0.53,
+    0.38,
+    1,
+    0.35,
+    0.4,
+    0.78,
+    0.7
+   ],
+   "motion": {
+    "elements": 23,
+    "css": 0,
+    "transitions": 23,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7619,
+     "screens": 8.5,
+     "words": 983,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 7,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 4,
+     "pictureSamples": [
+      "stress-band.png",
+      "02-console-contain.png",
+      "03-console-injection.png",
+      "15-human-release.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "chars": 25,
+     "lines": 2,
+     "size": 28,
+     "vw": 1.9,
+     "font": "Jost",
+     "weight": 700,
+     "tracking": -0.025,
+     "leading": 1.08,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.26,
+     "top": 283,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "lines": 2,
+     "size": 28,
+     "font": "Jost"
+    },
+    "headings": [
+     {
+      "text": "THE RECALL CAN ONLY GROW.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 283,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "18/18",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 77.8,
+      "vw": 5.4,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "18",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.11,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0.01",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "HOW THE BOUNDARY HOLDS.",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 2369,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "IT BROKE. WE WROTE IT DOWN.",
+      "words": 6,
+      "chars": 27,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.33,
+      "top": 4720,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "THE AGENT REVIEWED IT. IT FOUND A WAY TO FORGE CONSENT.",
+      "words": 11,
+      "chars": 55,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.37,
+      "top": 5638,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "RELEASE NEEDS TWO PEOPLE.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 77.8,
+      "vw": 5.4,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.94,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 6895,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Jost",
+       "share": 0.91,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.09,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      17,
+      22,
+      28,
+      78
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "Jost",
+      "size": 17,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12.5
+     },
+     "measureChars": 55,
+     "max": {
+      "size": 77.8,
+      "vw": 5.4,
+      "font": "Jost",
+      "text": "18/18"
+     },
+     "monoShare": 0.09,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.13,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#e5e1d8",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.2,
+      "l": 0.87
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e8e2d6",
+       "top": 900,
+       "hsl": {
+        "h": 40,
+        "s": 0.28,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#e5e1d8",
+       "top": 1632,
+       "hsl": {
+        "h": 42,
+        "s": 0.2,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#456f3a",
+       "top": 6488,
+       "hsl": {
+        "h": 108,
+        "s": 0.31,
+        "l": 0.33
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2a1d17",
+       "share": 0.37
+      },
+      {
+       "color": "#57453b",
+       "share": 0.31
+      },
+      {
+       "color": "#6b5b51",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.09
+      },
+      {
+       "color": "#2b241f",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#2a1d17",
+      "hsl": {
+       "h": 19,
+       "s": 0.29,
+       "l": 0.13
+      },
+      "fg": "#e5e1d8"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 2,
+     "radius": 4,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the containment trace",
+      "Open the trace ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 900,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "jost"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.05,
+    0.98,
+    0.67,
+    0.59,
+    0.66,
+    0.63,
+    0.47,
+    0.67,
+    0.6
+   ],
+   "motion": {
+    "elements": 23,
+    "css": 0,
+    "transitions": 23,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 9049,
+     "screens": 8.8,
+     "words": 983,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 7,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 4,
+     "pictureSamples": [
+      "stress-band.png",
+      "02-console-contain.png",
+      "03-console-injection.png",
+      "15-human-release.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "chars": 25,
+     "lines": 2,
+     "size": 28,
+     "vw": 3.6,
+     "font": "Jost",
+     "weight": 700,
+     "tracking": -0.025,
+     "leading": 1.08,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.49,
+     "top": 305,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "lines": 2,
+     "size": 28,
+     "font": "Jost"
+    },
+    "headings": [
+     {
+      "text": "THE RECALL CAN ONLY GROW.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 305,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "18/18",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 1868,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "18",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 1948,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.27,
+      "top": 1948,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.27,
+      "top": 1948,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.27,
+      "top": 2117,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0.01",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.58,
+      "top": 2117,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "HOW THE BOUNDARY HOLDS.",
+      "words": 4,
+      "chars": 23,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 3021,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "IT BROKE. WE WROTE IT DOWN.",
+      "words": 6,
+      "chars": 27,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.61,
+      "top": 5271,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "THE AGENT REVIEWED IT. IT FOUND A WAY TO FORGE CONSENT.",
+      "words": 11,
+      "chars": 55,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.69,
+      "top": 6444,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "RELEASE NEEDS TWO PEOPLE.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.94,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 8232,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Jost",
+       "share": 0.91,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.09,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      17,
+      22,
+      28,
+      44
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "Jost",
+      "size": 17,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12.5
+     },
+     "measureChars": 55,
+     "max": {
+      "size": 44,
+      "vw": 5.7,
+      "font": "Jost",
+      "text": "18/18"
+     },
+     "monoShare": 0.09,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.13,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#e5e1d8",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.2,
+      "l": 0.87
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e8e2d6",
+       "top": 1024,
+       "hsl": {
+        "h": 40,
+        "s": 0.28,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#e5e1d8",
+       "top": 1756,
+       "hsl": {
+        "h": 42,
+        "s": 0.2,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#d3c8b6",
+       "top": 1796,
+       "hsl": {
+        "h": 37,
+        "s": 0.25,
+        "l": 0.77
+       }
+      },
+      {
+       "color": "#ebe8e4",
+       "top": 3153,
+       "hsl": {
+        "h": 34,
+        "s": 0.15,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#456f3a",
+       "top": 7626,
+       "hsl": {
+        "h": 108,
+        "s": 0.31,
+        "l": 0.33
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2a1d17",
+       "share": 0.37
+      },
+      {
+       "color": "#57453b",
+       "share": 0.31
+      },
+      {
+       "color": "#6b5b51",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.09
+      },
+      {
+       "color": "#2b241f",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#2a1d17",
+      "hsl": {
+       "h": 19,
+       "s": 0.29,
+       "l": 0.13
+      },
+      "fg": "#e5e1d8"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 2,
+     "radius": 4,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the containment trace",
+      "Open the trace ↓"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1926
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 1024,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "jost"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.34,
+    0.93,
+    0.74,
+    0.73,
+    0.75,
+    0.67,
+    0.88,
+    0.79,
+    0.86,
+    0.87,
+    0.73,
+    0.57
+   ],
+   "motion": {
+    "elements": 23,
+    "css": 0,
+    "transitions": 23,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 9546,
+     "screens": 11.3,
+     "words": 947,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 7,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 5,
+     "pictureSamples": [
+      "stress-band.png",
+      "02-console-contain.png",
+      "03-console-injection.png",
+      "15-human-release.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "chars": 25,
+     "lines": 2,
+     "size": 28,
+     "vw": 7.2,
+     "font": "Jost",
+     "weight": 700,
+     "tracking": -0.025,
+     "leading": 1.08,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.88,
+     "top": 314,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "THE RECALL CAN ONLY GROW.",
+     "words": 5,
+     "lines": 2,
+     "size": 28,
+     "font": "Jost"
+    },
+    "headings": [
+     {
+      "text": "THE RECALL CAN ONLY GROW.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 314,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "18/18",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 44,
+      "vw": 11.3,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 1593,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "18",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 1695,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 1760,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 1825,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 1890,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "0.01",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 1955,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "HOW THE BOUNDARY HOLDS.",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 2701,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Held. Injected. Released by two humans. Three states of the same console. The release is the human plane; the agent plane never had it.",
+      "words": 24,
+      "chars": 135,
+      "lines": 4,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Jost",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.4,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 4773,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "IT BROKE. WE WROTE IT DOWN.",
+      "words": 6,
+      "chars": 27,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 5010,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "THE AGENT REVIEWED IT. IT FOUND A WAY TO FORGE CONSENT.",
+      "words": 11,
+      "chars": 55,
+      "lines": 3,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 6743,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "RELEASE NEEDS TWO PEOPLE.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 46.8,
+      "vw": 12,
+      "font": "Jost",
+      "weight": 700,
+      "tracking": -0.045,
+      "leading": 0.94,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 8335,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Release LOT-2288",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Jost",
+      "weight": 500,
+      "tracking": -0.015,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 8599,
+      "tag": "h3",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 4,
+     "over2Lines": 1,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Jost",
+       "share": 0.91,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.09,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      17,
+      22,
+      28,
+      47
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "Jost",
+      "size": 17,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12.5
+     },
+     "measureChars": 53,
+     "max": {
+      "size": 46.8,
+      "vw": 12,
+      "font": "Jost",
+      "text": "Release needstwo people."
+     },
+     "monoShare": 0.09,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.09,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#e5e1d8",
+     "bodyBgHsl": {
+      "h": 42,
+      "s": 0.2,
+      "l": 0.87
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#e8e2d6",
+       "top": 844,
+       "hsl": {
+        "h": 40,
+        "s": 0.28,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#e5e1d8",
+       "top": 1540,
+       "hsl": {
+        "h": 42,
+        "s": 0.2,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#d3c8b6",
+       "top": 1572,
+       "hsl": {
+        "h": 37,
+        "s": 0.25,
+        "l": 0.77
+       }
+      },
+      {
+       "color": "#ebe8e4",
+       "top": 2863,
+       "hsl": {
+        "h": 34,
+        "s": 0.15,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#dad5ca",
+       "top": 5210,
+       "hsl": {
+        "h": 41,
+        "s": 0.18,
+        "l": 0.82
+       }
+      },
+      {
+       "color": "#456f3a",
+       "top": 8279,
+       "hsl": {
+        "h": 108,
+        "s": 0.31,
+        "l": 0.33
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2a1d17",
+       "share": 0.4
+      },
+      {
+       "color": "#57453b",
+       "share": 0.32
+      },
+      {
+       "color": "#6b5b51",
+       "share": 0.12
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.09
+      },
+      {
+       "color": "#2b241f",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#efedea",
+      "hsl": {
+       "h": 36,
+       "s": 0.14,
+       "l": 0.93
+      },
+      "fg": "#2b241f"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 11,
+     "inHero": 3,
+     "radius": 4,
+     "height": 64,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the containment trace",
+      "Open the trace ↓",
+      "trace_lot ALLOW"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 5210
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7054
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 844,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "jost"
+    ]
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"THE AGENT REVIEWED IT. IT FOUND A WAY TO FORGE C\" → 3 lines (11 words, 28px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 390,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\desktop-page-01.jpg",
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\desktop-page-02.jpg",
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\desktop-page-03.jpg"
+   ]
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\tablet-page-01.jpg",
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\tablet-page-02.jpg"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\mobile-page-01.jpg",
+    "C:\\Users\\senth\\Downloads\\Projects\\AWS\\.taste-skill\\inspect-new\\mobile-page-02.jpg"
+   ]
+  }
+ ]
+}

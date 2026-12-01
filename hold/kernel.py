@@ -35,7 +35,7 @@ from datetime import timedelta
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from . import registry
-from .cosign import CosignAuthority, payload_digest
+from .cosign import CosignVerifier, payload_digest
 from .domain import (
     AGENT,
     ContainmentState,
@@ -137,7 +137,7 @@ class AuthorityKernel:
         self,
         world: World,
         ledger: Ledger,
-        cosign: CosignAuthority,
+        cosign: CosignVerifier,
         *,
         state: ContainmentState | None = None,
         clock: Callable[[], Any] = utcnow,

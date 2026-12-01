@@ -1,0 +1,45 @@
+{
+  "synthesized_from": "infra/cdk.out\\HoldContainmentStack.template.json",
+  "resources": 15,
+  "cosign_kms": {
+    "CosignKey72DC9E75": {
+      "type": "AWS::KMS::Key",
+      "key_spec": "ECC_NIST_P256",
+      "key_usage": "SIGN_VERIFY",
+      "enable_key_rotation": false
+    }
+  },
+  "secrets_manager_resources": [],
+  "runtime_kms_policy": [
+    {
+      "Action": "kms:Verify",
+      "Effect": "Allow",
+      "Resource": {
+        "Fn::GetAtt": [
+          "CosignKey72DC9E75",
+          "Arn"
+        ]
+      }
+    }
+  ],
+  "runtime_env": {
+    "HOLD_MODEL_ID": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+    "HOLD_GUARDRAIL_ID": {
+      "Fn::GetAtt": [
+        "HoldGuardrail",
+        "GuardrailId"
+      ]
+    },
+    "HOLD_GUARDRAIL_VERSION": {
+      "Fn::GetAtt": [
+        "HoldGuardrailVersion",
+        "Version"
+      ]
+    },
+    "HOLD_NOTIFY_RATE": "4",
+    "HOLD_COSIGN_KMS_KEY_ID": {
+      "Ref": "CosignKey72DC9E75"
+    },
+    "AWS_REGION": "us-east-1"
+  }
+}

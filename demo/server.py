@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from hold import registry  # noqa: E402
-from hold.cosign import CosignAuthority, payload_digest  # noqa: E402
+from hold.cosign import CosignKeyPair, payload_digest  # noqa: E402
 from hold.domain import (  # noqa: E402
     AGENT,
     QA_DIRECTOR,
@@ -56,10 +56,8 @@ from hold.util import iso  # noqa: E402
 
 
 STATIC = Path(__file__).resolve().parent / "static"
-# Demo-only key. The deployed runtime has no default and reads its key from
-# Secrets Manager. Never expose this console outside localhost.
-DEMO_COSIGN_KEY = b"hold-local-demo-key-not-for-production"
-COSIGN_KEY = os.environ.get("HOLD_COSIGN_KEY", DEMO_COSIGN_KEY.decode()).encode("utf-8")
+# The human console generates an Ed25519 pair per process. The kernel receives
+# only the verifier; the private key never leaves this human-plane object.
 MAX_BODY_BYTES = 1_000_000
 
 
@@ -74,9 +72,9 @@ class Demo:
         self.lock = threading.RLock()
         self.world = build_world()
         self.guard = InputGuard()
-        self.cosign = CosignAuthority(COSIGN_KEY)
+        self.cosign = CosignKeyPair.generate()
         self.ledger = Ledger()
-        self.kernel = AuthorityKernel(self.world, self.ledger, self.cosign,
+        self.kernel = AuthorityKernel(self.world, self.ledger, self.cosign.verifier,
                                       notify_rate_per_minute=4)
         self.session = Session(self.world, self.kernel, self.guard, self.ledger, router=route)
         self.run_id = uuid.uuid4().hex[:8]
