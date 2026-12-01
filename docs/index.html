@@ -174,7 +174,7 @@ code{
 .hero__preview-wrap{
   width:368px;
   max-width:calc(100% - var(--axis) - var(--pad));
-  height:90px;
+  height:100px;
   margin:0 0 0 var(--axis);
   overflow:hidden;
 }
@@ -221,7 +221,7 @@ code{
   background:var(--ui-bg);
 }
 .board[data-ui]{
-  margin:-36px 0;
+  margin:0;
   padding:0 12px;
   background:var(--ui-bg);
 }
@@ -591,8 +591,8 @@ code{
 }
 .release__copy{
   grid-column:1 / 7;
-  align-self:end;
-  padding-bottom:40px;
+  align-self:center;
+  padding-bottom:0;
 }
 .release h2{
   font-size:var(--step-display);
@@ -761,6 +761,7 @@ code{
   .proof__cell--lead{grid-column:1/-1;flex-direction:row;align-items:flex-end;justify-content:space-between;min-height:128px}
   .proof__cell--last{grid-column:span 2}
   .proof__foot{grid-template-columns:1fr;align-items:start;padding-left:var(--pad)}
+  .board[data-ui] .board__row.is-open .board__name{font-size:20px}
   .release__copy{grid-column:1 / 7}
   .release-dialog[data-ui]{grid-column:7 / 13}
 }
@@ -771,6 +772,7 @@ code{
   .hero__axis{padding-left:var(--pad)}
   .hero__preview-wrap{max-width:calc(100% - 2 * var(--pad));margin-left:var(--pad)}
   .trace__foot,.reel__caption{padding-left:var(--pad)}
+  .board[data-ui] .board__row.is-open .board__name{font-size:18px}
   .boundary__grid{grid-template-columns:1fr;grid-template-areas:"intro" "panel" "stages";padding:0 var(--pad)}
   .boundary__stages{margin-top:48px}
   .layers[data-ui]{position:static;margin-top:32px}
@@ -790,11 +792,11 @@ code{
   .hero__copy{width:100%}
   .hero__lede{max-width:34ch}
   .hero__actions{gap:14px;flex-wrap:wrap}
-  .hero__preview-wrap{width:auto;max-width:none;height:120px;margin:auto 24px 0}
+  .hero__preview-wrap{width:auto;max-width:none;height:140px;margin:auto 24px 0}
   .preview[data-ui] .preview__meta{padding:7px 10px}
   .preview[data-ui] .preview__row{min-height:42px}
   .preview[data-ui] .preview__lots{white-space:normal;overflow:visible;text-overflow:clip}
-  .board[data-ui]{margin:-32px 0;padding:0 8px}
+  .board[data-ui]{margin:0;padding:0 8px}
   .board[data-ui] .board__row{
     grid-template-columns:minmax(0,1fr) auto;
     gap:8px 12px;
@@ -890,6 +892,11 @@ code{
   .preview[data-ui] .preview__row{grid-template-columns:1fr auto}
   .preview[data-ui] .preview__lots{grid-column:1;grid-row:2}
   .preview[data-ui] .preview__layer{display:none}
+  .board[data-ui] .board__row.is-open .board__name{font-size:20px}
+}
+
+@media (max-width:380px){
+  .hero__preview-wrap{height:160px}
 }
 </style>
 </head>

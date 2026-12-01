@@ -68,7 +68,7 @@
   </aside>
 
   <!-- ============================== WORK =============================== -->
-  <section class="work">
+  <section class="work" data-view="console">
     <nav class="tabs" role="tablist" aria-label="Console sections">
       <button class="tab" role="tab" data-tab="console" aria-selected="true">Console</button>
       <button class="tab" role="tab" data-tab="lab" aria-selected="false">Boundary lab</button>
@@ -99,7 +99,8 @@
           <div class="composer__inner">
             <span class="promptmark mono">hold&gt;</span>
             <input id="composerInput" type="text" autocomplete="off" spellcheck="false"
-              placeholder="Ask for status, trace a lot, attempt a release — the router is deterministic offline.">
+              aria-label="Ask HOLD for status, trace, or release"
+              placeholder="Status, trace, or release">
             <button class="btn btn--primary" data-action="send">Send</button>
           </div>
           <div class="quick">

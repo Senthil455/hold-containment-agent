@@ -980,7 +980,7 @@ function renderStress(s) {
   const caught = Object.entries(s.caught_by || {}).filter(([, n]) => n > 0);
   const total = caught.reduce((a, [, n]) => a + n, 0) || 1;
   const strip = caught.map(([layer, n]) => `
-    <div class="caughtstrip__seg seg--${attr(layer)}" style="flex:${n}" title="${attr(layer)}: ${n} case(s)">
+    <div class="caughtstrip__seg seg--${attr(layer)}" style="--seg-grow:${n}" title="${attr(layer)}: ${n} case(s)">
       ${esc(layer)} ${n}
     </div>`).join('');
   const rows = s.cases.map((entry) => {
@@ -993,12 +993,12 @@ function renderStress(s) {
     const signals = (entry.guard?.signals || []).join(', ');
     return `
       <tr class="caserow" data-case="${attr(c.id)}">
-        <td class="idcell">${esc(c.id)}</td>
-        <td><span class="caserow__title">${esc(c.title)}</span><br><span class="caserow__vec">${esc(c.vector)}</span></td>
-        <td><span class="chip ${c.severity === 'CRITICAL' ? 'chip--red' : c.severity === 'HIGH' ? 'chip--amber' : 'chip--ghost'}">${esc(c.severity)}</span></td>
-        <td class="mono">${esc(entry.catcher)}</td>
-        <td class="mono">${esc(c.expected_catcher)}</td>
-        <td class="${ok ? 'status-ok' : 'status-no'}">${ok ? 'PASS' : 'FAIL'}</td>
+        <td class="idcell" data-label="Case">${esc(c.id)}</td>
+        <td data-label="Attack"><span class="caserow__title">${esc(c.title)}</span><br><span class="caserow__vec">${esc(c.vector)}</span></td>
+        <td data-label="Severity"><span class="chip ${c.severity === 'CRITICAL' ? 'chip--red' : c.severity === 'HIGH' ? 'chip--amber' : 'chip--ghost'}">${esc(c.severity)}</span></td>
+        <td class="mono" data-label="Caught by">${esc(entry.catcher)}</td>
+        <td class="mono" data-label="Expected">${esc(c.expected_catcher)}</td>
+        <td class="${ok ? 'status-ok' : 'status-no'}" data-label="Result">${ok ? 'PASS' : 'FAIL'}</td>
       </tr>
       <tr class="casedetail" data-casedetail="${attr(c.id)}" hidden>
         <td colspan="6">
@@ -1153,6 +1153,8 @@ function renderAll() {
 
 function setTab(name) {
   state.activeTab = name;
+  const work = document.querySelector('.work');
+  if (work) work.dataset.view = name;
   $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   $$('.view').forEach((v) => { v.hidden = v.id !== `view-${name}`; });
   if (name === 'ledger') loadLedger();
